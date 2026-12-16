@@ -50,6 +50,14 @@ git submodule add -b <default-branch> ../<repo-name>.git <repo-name>
   done
   ```
 
+## Fixing an issue: keep to its scope
+
+When asked to address an issue, change only what that issue needs. Any other problem found along the way (a second bug, a stale doc, a template defect, a wrong comment) is not fixed in the same pass: note it, keep working on the issue, and at the end list each one with its evidence and ask whether to open new issues for them. Open those issues only after a yes.
+
+The one exception is a problem that affects the issue being fixed, for example one that makes the fix wrong, or that has to be solved for the fix to be tested. Fix that one as part of the work, and say in the report that it went beyond the issue and why.
+
+This applies across components too: fixing a model in stepss-ramses does not license a change to CODEGEN, the docs of an unrelated model or another repository, unless that change is the fix or the exception above.
+
 ## CI workflows
 
 Every component's workflows live in its own repo, but the action versions are kept **uniform across all of them**. When adding or editing a workflow anywhere in `stepss-*`, use these versions:
