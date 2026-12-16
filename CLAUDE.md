@@ -56,7 +56,17 @@ When asked to address an issue, change only what that issue needs. Any other pro
 
 The one exception is a problem that affects the issue being fixed, for example one that makes the fix wrong, or that has to be solved for the fix to be tested. Fix that one as part of the work, and say in the report that it went beyond the issue and why.
 
-This applies across components too: fixing a model in stepss-ramses does not license a change to CODEGEN, the docs of an unrelated model or another repository, unless that change is the fix or the exception above.
+This applies across components too: fixing a model in stepss-ramses does not license a change to CODEGEN, the docs of an unrelated model or another repository, unless that change is the fix (see the next section for when it is) or the exception above.
+
+## Where a model fix goes
+
+Every dynamic model has exactly one source, and a fix goes there:
+
+- **A model with a CODEGEN `.txt` description:** the `.txt` is the source. Fix the `.txt` and regenerate the `.f90` with CODEGEN; never hand-edit the generated `.f90`, because the next regeneration overwrites it.
+- **A model with no `.txt`:** the RAMSES `.f90` is the source and is edited directly.
+- **A fault in a CODEGEN block itself** (a template such as `tfder1p`, `tf1plim` or `lim`, or how CODEGEN substitutes expressions): fix it in the CODEGEN source code in `stepss-Codegen/src`, not by working around it in the `.txt` or `.f90` of the models that use the block. Then regenerate the affected models from their `.txt`.
+
+Before regenerating a model, check that its committed `.f90` still matches what its `.txt` generates (see SPS-L/stepss-ramses#30). Where they differ, find out why before regenerating, because a plain regeneration can change the model's behaviour.
 
 ## CI workflows
 
