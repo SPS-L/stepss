@@ -13,11 +13,11 @@ This repository pulls in every component of the [STEPSS](https://stepss.sps-lab.
 | [stepss-python-ui](https://github.com/SPS-L/stepss-python-ui) | public | Python API/wrapper for RAMSES, published as the `stepss` PyPI package |
 | [stepss-java-ui](https://github.com/SPS-L/stepss-java-ui) | public | Java-based GUI front-end |
 | [stepss-helios](https://github.com/SPS-L/stepss-helios) | private | Modern C++ power-flow engine (successor to PFC; TUI + C API) |
-| [stepss-pfc](https://github.com/SPS-L/stepss-pfc) | private | Power flow computation |
+| [stepss-pfc](https://github.com/SPS-L/stepss-pfc) | private | Archived: the former power-flow program, replaced by Helios |
 | [stepss-Codegen](https://github.com/SPS-L/stepss-Codegen) | private | CODEGEN model code generation |
 | [stepss-cg-studio](https://github.com/SPS-L/stepss-cg-studio) | public | Visual block diagram editor for CODEGEN models |
 | [stepss-dyngraph](https://github.com/SPS-L/stepss-dyngraph) | private | Post-processing tool for extracting and plotting RAMSES simulation curves |
-| [stepss-eigenanalysis](https://github.com/SPS-L/stepss-eigenanalysis) | public | Small-signal / eigenvalue analysis tools (MATLAB) |
+| [stepss-eigenanalysis](https://github.com/SPS-L/stepss-eigenanalysis) | public | Archived: the former MATLAB small-signal tool, replaced by the analysis in RAMSES; keeps the reference data behind the RAMSES Kundur small-signal test |
 | [stepss-RamsesNN](https://github.com/SPS-L/stepss-RamsesNN) | public | Neural networks embedded in dynamic power system simulators |
 | [stepss-docs](https://github.com/SPS-L/stepss-docs) | public | Documentation website (Astro/Starlight) |
 | [stepss-userguide](https://github.com/SPS-L/stepss-userguide) | public | LaTeX user documentation and models reference |
