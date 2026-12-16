@@ -8,6 +8,16 @@ Umbrella repo for the STEPSS simulation platform (https://stepss.sps-lab.org). I
 
 Submodule URLs in `.gitmodules` are **relative** (`../<name>.git`) so the repo works over both SSH and HTTPS. Keep them relative when adding a component.
 
+## Archived projects
+
+**`stepss-pfc` and `stepss-eigenanalysis` are archived, historical projects.** PFC was the power-flow program that Helios replaced, and stepss-eigenanalysis was the MATLAB small-signal tool that the analysis inside RAMSES replaced. Both stay submodules here for the record, but neither may appear in user-facing text: not on the stepss-docs site (the repository index and the licence table included), not in stepss-userguide, and not as a live, deprecated or "historical note" alternative anywhere a user reads. The userguide's generated chapters come from stepss-docs, so a mention removed there is removed from the guide by running `tools/from_docs.py`, not by editing `generated/`. Check both with:
+
+```sh
+grep -rniE 'stepss-pfc|\bpfc\b|stepss-eigenanalysis' stepss-docs/src stepss-docs/README.md stepss-docs/astro.config.mjs stepss-userguide --include='*.md' --include='*.mdx' --include='*.mjs' --include='*.tex'
+```
+
+One dependency remains and is internal only: `stepss-ramses/tests/baselines/README.md` records that the Kundur small-signal reference eigenvalues were captured by `capture_golden.py` in stepss-eigenanalysis, independently of RAMSES. That provenance note is correct and stays.
+
 ## Commands
 
 ```sh
@@ -211,14 +221,11 @@ case reports 280 states, not 287, and the run logs the seven it demoted. Do not
 "restore" the missing states in an interface, and do not treat the `d`/`a`
 column of `<basename>_eqs.dat` as derivable from `eqtyp`.
 
-**The MATLAB tool that used to do it is retired.** Do not reintroduce it, document it as an alternative, or describe
-`stepss-eigenanalysis` as a tool a user installs: that repository now holds the
-reference spectra and the validation suite the engine is checked against, and
-its tests need neither MATLAB nor a RAMSES licence.
-
-The one MATLAB-adjacent thing that remains is `capture_golden.m`, which
-regenerates the reference data and runs under GNU Octave. It is internal
-tooling, not a user path.
+**The MATLAB tool that used to do it is retired.** Do not reintroduce it or
+document it as an alternative. `stepss-eigenanalysis` is archived (see
+[Archived projects](#archived-projects)): it still holds the reference spectra
+and the `capture_golden.py` script that produced the Kundur goldens in
+stepss-ramses, which is internal test material, not a user path.
 
 `stepss-java-ui` carries no MATLAB path at all: no launcher, no generated
 `.m`, no reference outside the archived design notes under
